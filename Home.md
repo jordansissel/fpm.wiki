@@ -2,8 +2,8 @@
 
 ## Use Cases
 
-* [Package things that use 'make install'](package_make_install)
-* [Convert npm (nodejs) to native packages](convert_npm)
-* [Convert gem to native](convert_gem)
-* [Convert pypi(python) to native](convert_python)
+* [Package things that use 'make install'](wiki/package_make_install)
+* [Convert npm (nodejs) to native packages](wiki/convert_npm)
+* [Convert gem to native](wiki/convert_gem)
+* [Convert pypi(python) to native](wiki/convert_python)
 
