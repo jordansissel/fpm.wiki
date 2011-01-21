@@ -33,6 +33,8 @@ From the above, you can see that fpm automatically picked the package name,
 version, maintainer, section, homepage, and description all from the rubygem
 itself. Nothing for you to worry about :)
 
+## Simple example with version and auto-dependencies
+
 You can ask for a specific version with '-v <VERSION>'. It will also handle
 dependencies. How about an older gem like rails 2.2.2?
 
