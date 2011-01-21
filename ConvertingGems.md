@@ -137,7 +137,10 @@ How about installing them?
 
     
     # Now install the .deb packages:
-    % sudo dpkg -i rubygem-builder-3.0.0-1.amd64.deb rubygem-cucumber-0.10.0-1.amd64.deb rubygem-diff-lcs-1.1.2-1.amd64.deb rubygem-gherkin-2.3.3-1.amd64.deb rubygem-json-1.4.6-1.amd64.deb rubygem-term-ansicolor-1.0.5-1.amd64.deb 
+    % sudo dpkg -i rubygem-builder-3.0.0-1.amd64.deb \
+      rubygem-cucumber-0.10.0-1.amd64.deb rubygem-diff-lcs-1.1.2-1.amd64.deb \
+      rubygem-gherkin-2.3.3-1.amd64.deb rubygem-json-1.4.6-1.amd64.deb \
+      rubygem-term-ansicolor-1.0.5-1.amd64.deb
     ...
     Setting up rubygem-builder (3.0.0-1) ...
     Setting up rubygem-diff-lcs (1.1.2-1) ...
