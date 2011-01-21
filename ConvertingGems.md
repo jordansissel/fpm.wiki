@@ -54,13 +54,17 @@ Now observe the package created:
      Version: 2.2.2-1
      Architecture: amd64
      Maintainer: David Heinemeier Hansson
-     Depends: rubygem-rake (>= 0.8.3), rubygem-activesupport (= 2.2.2), rubygem-activerecord (= 2.2.2), rubygem-actionpack (= 2.2.2), rubygem-actionmailer (= 2.2.2), rubygem-activeresource (= 2.2.2)
+     Depends: rubygem-rake (>= 0.8.3), rubygem-activesupport (= 2.2.2),
+       rubygem-activerecord (= 2.2.2), rubygem-actionpack (= 2.2.2),
+       rubygem-actionmailer (= 2.2.2), rubygem-activeresource (= 2.2.2)
      Standards-Version: 3.9.1
      Section: Languages/Development/Ruby 
      Priority: extra
      Homepage: http://www.rubyonrails.org
      Description: Web-application framework with template engine, control-flow layer, and ORM.
        Web-application framework with template engine, control-flow layer, and ORM.
+
+(The 'depends' line above wrapped for readability)
 
 What does the package install?
 
