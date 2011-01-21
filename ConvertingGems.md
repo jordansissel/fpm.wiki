@@ -76,3 +76,70 @@ What does the package install?
     -rw-r--r-- root/root      4858 2011-01-20 17:00 ./usr/lib/ruby/gems/1.8/gems/rails-2.2.2/lib/tasks/testing.rake
     -rw-r--r-- root/root     17727 2011-01-20 17:00 ./usr/lib/ruby/gems/1.8/gems/rails-2.2.2/lib/tasks/databases.rake
 
+# Convert a gem and all of its dependencies
+
+First we'll have to download the gem and its deps. The easiest way to do this
+is to stage the installation in a temporary directory, like this:
+
+    % mkdir /tmp/gems
+    % gem install --no-ri --no-rdoc --install-dir /tmp/gems cucumber
+    <output trimmed>
+
+    Successfully installed json-1.4.6
+    Successfully installed gherkin-2.3.3
+    Successfully installed term-ansicolor-1.0.5
+    Successfully installed builder-3.0.0
+    Successfully installed diff-lcs-1.1.2
+    Successfully installed cucumber-0.10.0
+    6 gems installed
+
+Now you've got everything cucumber requires to run (just as a normal 'gem
+install' would.)
+
+'gem' saves gems to the cache directory in the gem install dir, so check it out:
+
+     % ls /tmp/gems/cache 
+     builder-3.0.0.gem    diff-lcs-1.1.2.gem  json-1.4.6.gem
+     cucumber-0.10.0.gem  gherkin-2.3.3.gem   term-ansicolor-1.0.5.gem
+
+(by the way, under normal installation situations, gem would keep the cache in
+a location like /usr/lib/ruby/gems/1.8/cache, see 'gem env | grep INSTALL')
+
+Let's convert all these gems to debs (output trimmed for sanity):
+
+    % find /tmp/gems/cache -name '*.gem' | xargs -rn1 fpm -s gem -t deb
+    ...
+    Created /tmp/gems/rubygem-json-1.4.6-1.amd64.deb
+    ...
+    Created /tmp/gems/rubygem-builder-3.0.0-1.amd64.deb
+    ...
+    Created /tmp/gems/rubygem-gherkin-2.3.3-1.amd64.deb
+    ...
+    Created /tmp/gems/rubygem-diff-lcs-1.1.2-1.amd64.deb
+    ...
+    Created /tmp/gems/rubygem-term-ansicolor-1.0.5-1.amd64.deb
+    ...
+    Created /tmp/gems/rubygem-cucumber-0.10.0-1.amd64.deb
+
+    % ls *.deb
+    rubygem-builder-3.0.0-1.amd64.deb    rubygem-gherkin-2.3.3-1.amd64.deb
+    rubygem-cucumber-0.10.0-1.amd64.deb  rubygem-json-1.4.6-1.amd64.deb
+    rubygem-diff-lcs-1.1.2-1.amd64.deb   rubygem-term-ansicolor-1.0.5-1.amd64.deb
+
+Nicely, eh?
+
+How about installing them?
+
+    % sudo dpkg -i rubygem-builder-3.0.0-1.amd64.deb rubygem-cucumber-0.10.0-1.amd64.deb rubygem-diff-lcs-1.1.2-1.amd64.deb rubygem-gherkin-2.3.3-1.amd64.deb rubygem-json-1.4.6-1.amd64.deb rubygem-term-ansicolor-1.0.5-1.amd64.deb 
+    ...
+    Setting up rubygem-builder (3.0.0-1) ...
+    Setting up rubygem-diff-lcs (1.1.2-1) ...
+    Setting up rubygem-json (1.4.6-1) ...
+    Setting up rubygem-term-ansicolor (1.0.5-1) ...
+    Setting up rubygem-gherkin (2.3.3-1) ...
+    Setting up rubygem-cucumber (0.10.0-1) ...
+
+
+You can put these .deb files in your apt repo (you have a local apt repo,
+right?) and easily install them with 'apt-get' like: 'apt-get install
+rubygem-cucumber' and expect dependencies to work nicely.
