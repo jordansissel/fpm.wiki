@@ -130,6 +130,13 @@ Nicely, eh?
 
 How about installing them?
 
+    # Show it's not install yet:
+    % gem list cucumber
+
+    *** LOCAL GEMS ***
+
+    
+    # Now install the .deb packages:
     % sudo dpkg -i rubygem-builder-3.0.0-1.amd64.deb rubygem-cucumber-0.10.0-1.amd64.deb rubygem-diff-lcs-1.1.2-1.amd64.deb rubygem-gherkin-2.3.3-1.amd64.deb rubygem-json-1.4.6-1.amd64.deb rubygem-term-ansicolor-1.0.5-1.amd64.deb 
     ...
     Setting up rubygem-builder (3.0.0-1) ...
@@ -138,6 +145,24 @@ How about installing them?
     Setting up rubygem-term-ansicolor (1.0.5-1) ...
     Setting up rubygem-gherkin (2.3.3-1) ...
     Setting up rubygem-cucumber (0.10.0-1) ...
+
+    # Is it installed?
+    % gem list cucumber
+
+    *** LOCAL GEMS ***
+
+    cucumber (0.10.0)
+
+    # Does it work?
+    % dpkg -L rubygem-cucumber | grep bin
+    /usr/lib/ruby/gems/1.8/gems/cucumber-0.10.0/bin
+    /usr/lib/ruby/gems/1.8/gems/cucumber-0.10.0/bin/cucumber
+    /usr/lib/ruby/gems/1.8/bin
+    /usr/lib/ruby/gems/1.8/bin/cucumber
+
+    % /usr/lib/ruby/gems/1.8/bin/cucumber --help
+    Usage: cucumber [options] [ [FILE|DIR|URL][:LINE[:LINE]*] ]+
+    ...
 
 
 You can put these .deb files in your apt repo (you have a local apt repo,
