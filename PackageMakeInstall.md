@@ -35,7 +35,7 @@ Now make the 'nodejs' package
 Install the package, test it out:
 
     # 'fpm' just produced us a nodejs deb:
-    % file file nodejs-0.3.3-1_amd64.deb
+    % file nodejs-0.3.3-1_amd64.deb
     nodejs-0.3.3-1_amd64.deb: Debian binary package (format 2.0)
     % sudo dpkg -i nodejs-0.3.3-1_amd64.deb 
 
