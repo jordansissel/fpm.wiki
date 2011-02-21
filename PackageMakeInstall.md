@@ -45,7 +45,7 @@ Install the package, test it out:
 ## Package up the manpages (create nodejs-doc)
 
     # Create a package of the node manpage
-    % fpm -p nodejs-doc-VERSION_ARCH.deb -n nodejs -v 0.3.3 -C /tmp/installdir usr/share/man
+    % fpm -s dir -t deb -p nodejs-doc-VERSION_ARCH.deb -n nodejs -v 0.3.3 -C /tmp/installdir usr/share/man
 
 Look in the nodejs-doc package:
 
@@ -54,7 +54,7 @@ Look in the nodejs-doc package:
 
 ## Now create the -dev package:
 
-    % fpm -p nodejs-dev-VERSION_ARCH.deb -n nodejs -v 0.3.3 -C /tmp/installdir usr/include  
+    % fpm -s dir -t deb -p nodejs-dev-VERSION_ARCH.deb -n nodejs -v 0.3.3 -C /tmp/installdir usr/include  
     % dpkg -c nodejs-dev-0.3.3-1_amd64.deb | grep -F .h 
     -rw-r--r-- root/root     14359 2011-01-02 18:33 usr/include/node/eio.h
     -rw-r--r-- root/root      1118 2011-01-02 18:33 usr/include/node/node_version.h
