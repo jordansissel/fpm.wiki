@@ -4,6 +4,13 @@ I didn't bother creating debian/ directories by hand, with control files and oth
 
 So I would go about my day, doing dh_make, using sed to inject dependency info, and then running debuild.
 
+Using dh_make straight up kind of sucks. It generates a debian/control file that will result in all of the following things I do not necessarily want of all of my packages:
+
+* python mangling
+* stripping binaries and libraries of debug symbols (autostrip is *very* annoying)
+* random file movement
+* warnings about things not being in the right place
+
 Here is the actual diff of one project at Loggly being converted from this dh_make+debuild process to using fpm:
 
     Index: Makefile
