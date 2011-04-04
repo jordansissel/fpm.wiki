@@ -11,7 +11,8 @@ Normal build steps.
 
     # Normal build steps.
     % wget http://nodejs.org/dist/node-v0.3.3.tar.gz
-    % tar -zxf node-v0.3.3.tar.gz 
+    % tar -zxf node-v0.3.3.tar.gz
+    % cd node-v0.3.3
     % ./configure --prefix=/usr
     % make
 
