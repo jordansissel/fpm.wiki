@@ -1,7 +1,6 @@
-
 ## Use case: Deploying NPMs
 
-Node has it's own package manager. Cool.
+Node has its own package manager. Cool.
 
 Puppet doesn't have support for npm, but it's easy to now convert npms to debs!
 
