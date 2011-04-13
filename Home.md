@@ -47,3 +47,20 @@ package something as 'noarch' (or 'all' in debian), you use the '-a' flag:
 * [[Convert pypi (python) to native|convert_python]] (not written yet)
 * [[Moving from debuild/dh_make to fpm|Debuild-to-fpm]]
 
+# Usage
+
+
+    Usage: fpm [options]
+        -p, --package PACKAGEFILE        The package file to manage
+        -n, --name PACKAGENAME           What name to give to the package
+        -v, --version VERSION            version to give the package
+        -d, --depends DEPENDENCY
+        -a, --architecture ARCHITECTURE
+        -m, --maintainer MAINTAINER
+        -C DIRECTORY                     Change directory before searching for files
+        -t PACKAGE_TYPE                  the type of package you want to create
+        -s SOURCE_TYPE                   what to build the package from
+        -S PACKAGE_SUFFIX                which suffix to append to package and dependances
+            --prefix PREFIX              A path to prefix files with when building the target package. This may not be necessary for all source types. For example, the 'gem' type will prefix with your gem directory (gem env | grep -A1 PATHS:)
+        -e, --edit                       Edit the specfile before building
+        -x, --exclude PATTERN            Exclude paths matching pattern (according to tar --exclude)
