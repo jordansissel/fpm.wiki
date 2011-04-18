@@ -32,7 +32,7 @@ Here is the actual diff of one project at Loggly being converted from this dh_ma
     -       sed -i -e "s/^Build-Depends:.*/&, $(BUILDDEPS)/" $(SOURCEDIR)/debian/control
     -       sed -i -e "s/^Depends:.*/&, $(RUNDEPS)/" $(SOURCEDIR)/debian/control
     -
-    +       fpm -s dir -t deb -n $(NAME) -v $(VERSION) -d "nodejs (> 0)" -a all \
+    +       fpm -s dir -t deb -n $(NAME) -v $(VERSION) -d "nodejs (>= 0)" -a all \
     +         --prefix $(INSTALLDIR) --exclude .svn -C src $(SOURCEDIR)
 
 Lots of benefits here. The above fpm invocation is great for java apps, rails apps, etc - anything where you might normally deploy a plain directory (anything capistrano deploys, etc).
