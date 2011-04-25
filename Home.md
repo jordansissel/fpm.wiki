@@ -54,7 +54,7 @@ package something as 'noarch' (or 'all' in debian), you use the '-a' flag:
         -p, --package PACKAGEFILE        The package file to manage
         -n, --name PACKAGENAME           What name to give to the package
         -v, --version VERSION            version to give the package
-        --epoch EPOCH                (optional) Set epoch value for this package.
+        --epoch EPOCH                    (optional) Set epoch value for this package.
         -d, --depends DEPENDENCY
         --provides PROVIDES
         -a, --architecture ARCHITECTURE
