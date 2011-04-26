@@ -11,7 +11,7 @@ Package source types:
   * "rpm" - make a package from an RPM
   * "gem" - make a package from a Rubygem
   
-Target package typeS:
+Target package types:
 
   * "rpm" - produce an RPM
   * "deb" - produce a .deb
