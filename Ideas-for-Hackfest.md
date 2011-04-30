@@ -1,6 +1,6 @@
 Hackfest? WAT U SAY?
 =====================
-So yeah. Jordan had this awesome idea to do a hackfest at DevOps Days Mt. View in June.
+So yeah. Jordan had this awesome idea to do a hackfest at DevOps Days Mt. View in June to get fpm totally cloud ready, elastically scalable, and highly available, it is going to revolutionize package management with greater efficiencies by focusing on core competencies to achieve maximum synergy.
 Awesome idea so let's use this page as a place to jot ideas down before then.
 
 # beer
