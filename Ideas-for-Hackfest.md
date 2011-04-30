@@ -32,4 +32,11 @@ Anything else, add it here
 * debian's build system (is there one?)
 * pkgsrc
 
+I'd also want to quickly package an application from its definition
+* read bundler (gemspec files)
+* npm package.json
+* maven files
+* jarfiles
+* also maybe create a maven plugin to target fpm to build packages of different types (using jruby/fpm?)
+
 Figure out what we like, what sucks, what is missing. 
