@@ -23,3 +23,13 @@ Main goal is that it works as smoothly as homebrew does. Possible ideas are JSON
 Someone asked the other day about a way to customize the postinst in debian. Obviously -e allows that on RPM because the spec file is monolithic. But debian uses a postinst control file.
 
 Anything else, add it here
+
+# Review existing package builder tools
+
+* homebrew
+* gentoo ebuild
+* freebsd ports
+* debian's build system (is there one?)
+* pkgsrc
+
+Figure out what we like, what sucks, what is missing. 
