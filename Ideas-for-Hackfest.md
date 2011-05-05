@@ -27,6 +27,7 @@ Anything else, add it here
 # Review existing package builder tools
 
 * homebrew
+* archlinux pacman
 * gentoo ebuild
 * freebsd ports
 * debian's build system (is there one?)
