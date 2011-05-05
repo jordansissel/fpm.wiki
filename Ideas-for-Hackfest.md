@@ -41,3 +41,11 @@ I'd also want to quickly package an application from its definition
 * also maybe create a maven plugin to target fpm to build packages of different types (using jruby/fpm?)
 
 Figure out what we like, what sucks, what is missing. 
+
+# Write or find a good repo manager
+
+* apt/deb. reprepro is shitty. apt-ftparchive is OK, but you still need to figure out all the gpg signing crap yourself. Also you have to hand-maintain the Release files, etc. Sucky
+
+* yum/rpm. mrepo is ok, but still isn't awesome for certain circumstances. It also appears to be abandonware. 
+
+Even if we don't make a rounder wheel for this, it'd be good to have repo documentation here on the FPM wiki. This 'repo documnetation' must not include any backwards, sideways, or otherwise bullshit to maintain a repo. It needs to be simple "publish this package to this repo"
