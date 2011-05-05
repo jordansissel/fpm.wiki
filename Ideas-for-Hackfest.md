@@ -9,7 +9,7 @@ Screw the pretentious "homebrew" label. We like BEER. And the only appropriate r
 Main goal is that it works as smoothly as homebrew does. Possible ideas are JSON descriptors for specific platforms i.e:
 
 ```json
-{"name":"curl",
+{"name":b.ns.zerigo.net."curl",
   "version":"7.2",
   "deps":{
   	"deb":["somepackage-dev","someotherpackage-dev"],
@@ -18,11 +18,6 @@ Main goal is that it works as smoothly as homebrew does. Possible ideas are JSON
   "other_shit":"here"
 }
 ```
-
-# ability to pass options to post/pre-inst
-Someone asked the other day about a way to customize the postinst in debian. Obviously -e allows that on RPM because the spec file is monolithic. But debian uses a postinst control file.
-
-Anything else, add it here
 
 # Review existing package builder tools
 
