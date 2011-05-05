@@ -54,9 +54,9 @@ package something as 'noarch' (or 'all' in debian), you use the '-a' flag:
         -p, --package PACKAGEFILE        The package file to manage
         -n, --name PACKAGENAME           What name to give to the package
         -v, --version VERSION            version to give the package
-        --epoch EPOCH                    (optional) Set epoch value for this package.
+            --epoch EPOCH                    (optional) Set epoch value for this package.
         -d, --depends DEPENDENCY
-        --provides PROVIDES
+            --provides PROVIDES
         -a, --architecture ARCHITECTURE
         -m, --maintainer MAINTAINER
         -C DIRECTORY                     Change directory before searching for files
@@ -66,3 +66,8 @@ package something as 'noarch' (or 'all' in debian), you use the '-a' flag:
             --prefix PREFIX              A path to prefix files with when building the target package. This may not be necessary for all source types. For example, the 'gem' type will prefix with your gem directory (gem env | grep -A1 PATHS:)
         -e, --edit                       Edit the specfile before building
         -x, --exclude PATTERN            Exclude paths matching pattern (according to tar --exclude)
+            --post-install SCRIPTPATH    Add a post-install action. This script will be included in the resulting package
+            --pre-install SCRIPTPATH     Add a pre-install action. This script will be included in the resulting package
+            --pre-uninstall SCRIPTPATH   Add a pre-uninstall action. This script will be included in the resulting package
+            --post-uninstall SCRIPTPATH  Add a post-uninstall action. This script will be included in the resulting package
+            --description DESCRIPTION    Add a description for this package.
