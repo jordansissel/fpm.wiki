@@ -22,7 +22,7 @@ Main goal is that it works as smoothly as homebrew does. Possible ideas are JSON
 # Review existing package builder tools
 
 * homebrew
-* archlinux pacman
+* archlinux pacman ([example](http://projects.archlinux.org/svntogit/packages.git/tree/curl/repos/extra-x86_64/PKGBUILD))
 * gentoo ebuild
 * freebsd ports
 * debian's build system (is there one?)
