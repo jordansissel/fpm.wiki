@@ -30,6 +30,7 @@ Main goal is that it works as smoothly as homebrew does. Possible ideas are JSON
 
 I'd also want to quickly package an application from its definition
 
+* convert rpmspec, source rpm, source deb, etc to fpm's "package definition" format (whatever that ends up being)
 * read bundler (gemspec files)
 * npm package.json
 * maven files
