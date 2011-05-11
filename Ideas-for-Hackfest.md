@@ -42,7 +42,6 @@ Figure out what we like, what sucks, what is missing.
 # Write or find a good repo manager
 
 * apt/deb. reprepro is shitty. apt-ftparchive is OK, but you still need to figure out all the gpg signing crap yourself. Also you have to hand-maintain the Release files, etc. Sucky
-
-* yum/rpm. mrepo is ok, but still isn't awesome for certain circumstances. It also appears to be abandonware. 
+* yum/rpm. mrepo is ok, but still isn't awesome for certain circumstances. It also appears to be abandonware. "createrepo" makes yum-compatible repos trivial to create and maintain, so that might be worth looking at.
 
 Even if we don't make a rounder wheel for this, it'd be good to have repo documentation here on the FPM wiki. This 'repo documnetation' must not include any backwards, sideways, or otherwise bullshit to maintain a repo. It needs to be simple "publish this package to this repo"
