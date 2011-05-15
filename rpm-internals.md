@@ -32,7 +32,7 @@ A header section starts with a 16 byte ... header ...:
 * 4 byte 'tag count'
 * 4 byte 'data length'
 
-After the magic, is the 'tags' sequence. Each 'tag' is 4 4-byte values (16 bytes total)
+After the magic, is the 'tags' sequence. Each 'tag' is 4 4-byte values (16 bytes total). The full length (in bytes) of the tags sequence is the 'tag count' * 16
 
 * 4 bytes, integer, tag id
 * 4 bytes, integer, data type
