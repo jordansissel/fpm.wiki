@@ -67,7 +67,6 @@ You can build packages like this with fpm using the suffix (-S) flag:
     Created /home/jls/projects/fpm/python26-pyramid-1.0.noarch.rpm
 
     % rpm -qRp python26-pyramid-1.0.noarch.rpm
-    % rpm -qRp python26-pyramid-1.0.noarch.rpm
     python26-Chameleon >= 1.2.3
     python26-Mako >= 0.3.6
     python26-Paste > 1.7
