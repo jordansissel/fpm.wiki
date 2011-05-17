@@ -77,13 +77,13 @@ You can build packages like this with fpm using the suffix (-S) flag:
 You can ask for a specific version with '-v <VERSION>'. It will also handle
 dependencies. How about an older package like pysqlite 2.5.6?
 
-   % fpm -s python -t rpm -S 26 -v 2.5.6 'pysqlite'
-   Trying to download pysqlite (using easy_install)
-   Searching for pysqlite==2.5.6
-   Reading http://pypi.python.org/simple/pysqlite/
-   Reading http://pysqlite.googlecode.com/
-   < ... output cut ... >
-   Created /home/jls/projects/fpm/python26-pysqlite-2.5.6.x86_64.rpm
+    % fpm -s python -t rpm -S 26 -v 2.5.6 'pysqlite'
+    Trying to download pysqlite (using easy_install)
+    Searching for pysqlite==2.5.6
+    Reading http://pypi.python.org/simple/pysqlite/
+    Reading http://pysqlite.googlecode.com/
+    < ... output cut ... >
+    Created /home/jls/projects/fpm/python26-pysqlite-2.5.6.x86_64.rpm
 
 ## Convert a local python package source
 
