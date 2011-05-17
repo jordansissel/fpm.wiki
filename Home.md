@@ -10,6 +10,7 @@ Package source types:
   * "dir" - make a package from directories or files
   * "rpm" - make a package from an RPM
   * "gem" - make a package from a Rubygem
+  * "python" - make a package from a python module (via easy_install or local setup.py)
   
 Target package types:
 
