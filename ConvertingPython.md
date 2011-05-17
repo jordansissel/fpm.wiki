@@ -13,7 +13,7 @@
     Created /home/jls/python-pyramid-1.0.noarch.rpm
     
 
-This will download the latest 'pyramid' python module using easy_instal and
+This will download the latest 'pyramid' python module using easy_install and
 convert it to an rpm. It will create a package named
 'python-pyramid-VERSION_ARCH.rpm' with appropriate version/arch in place.
 
