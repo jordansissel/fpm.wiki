@@ -2,6 +2,8 @@
 
 Works just like the rest of fpm. Set your target to "solaris" (flag: -t solaris)
 
+The use case covered here is for Jenkins. This is useful because Jenkins doesn't appear to release Solaris packages.
+
 ## Simple overview:
 
     # Download jenkins
@@ -11,7 +13,15 @@ Works just like the rest of fpm. Set your target to "solaris" (flag: -t solaris)
     fpm -s dir -t solaris -a all -n jenkins -v 1.415 --prefix /opt/local/jenkins jenkins.war 
 
     # Install it.
-    pkgadd -d jenkins_1.415_all.solaris/h
+    pkgadd -d jenkins_1.415_all.solaris
+
+    # Run jenkins like you normally would
+    % java -jar /opt/local/jenkins/jenkins.war
+    Running from: /opt/local/jenkins/jenkins.war
+    webroot: $user.home/.jenkins
+    [Winstone 2011/06/15 07:36:09] - Beginning extraction from war file
+    ...
+
 
 ## More details
 
