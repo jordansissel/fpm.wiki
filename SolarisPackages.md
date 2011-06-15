@@ -4,6 +4,8 @@ Works just like the rest of fpm. Set your target to "solaris" (flag: -t solaris)
 
 The use case covered here is for Jenkins. This is useful because Jenkins doesn't appear to release Solaris packages.
 
+pre-install and post-install scripts are supported.
+
 ## Simple overview:
 
     # Download jenkins
