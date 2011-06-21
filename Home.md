@@ -16,6 +16,8 @@ Target package types:
 
   * "rpm" - produce an RPM
   * "deb" - produce a .deb
+  * "solaris" - produce a solaris package (for use with pkgadd)
+  * "puppet" - produce a puppet module
   
 Examples:
 
