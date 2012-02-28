@@ -34,3 +34,5 @@ Running it:
     Created .../jenkins-1.396-1.amd64.deb
 
 Delicious.
+
+Note: rsync isn't checked for but needs to be installed for this to work.
