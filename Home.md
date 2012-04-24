@@ -96,7 +96,7 @@ package something as 'noarch' (or 'all' in debian), you use the '-a' flag:
                                      (python source only) The path to your easy_install tool. Default is 'easy_install'
         --python-pypi PYPI_SERVER    (python source only) PyPi Server uri for retrieving packages. Default
                                      is 'http://pypi.python.org/simple'
-        --python-package-prefix PREFIX
+        --python-package-name-prefix PREFIX
                                      (python source only) Prefix for python packages
         --deb-ignore-iteration-in-dependencies
                                      (deb target only) For = dependencies, allow iterations on the specified
