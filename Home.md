@@ -77,7 +77,7 @@ package something as 'noarch' (or 'all' in debian), you use the '-a' flag:
         --provides PROVIDES           What this package provides (usually a name)
         --conflicts CONFLICTS         Other packages/versions this package conflicts with
         --replaces REPLACES           Other packages/versions this package replaces
-        --config-files CONFIG_FILES   Mark a file in the package as being a config file. This uses 'conffiles' in debs and %config in rpm. You can specify a directory to have it scanned marking all files found as config files
+        --config-files CONFIG_FILES   Mark a file in the package as being a config file. This uses 'conffiles' in debs and %config in rpm.  This argument can occur multiple times, to mark multiple config files.
         -a, --architecture ARCHITECTURE The architecture name. Usually matches 'uname -m'. For automatic values, you can use '-a all' or '-a native'. These two strings will be translated into the correct value for your platform and target package type.
         -m, --maintainer MAINTAINER   The maintainer of this package. (default: "<root@ip-10-252-60-181>")
         -S, --package-name-suffix PACKAGE_NAME_SUFFIX a name suffix to append to package and dependencies.
