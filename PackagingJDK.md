@@ -1,3 +1,5 @@
+The following assumes you have said 'yes' to accepting the license from oracle.
+
 ```
 % wget http://www.java.net/download/jdk7u12/archive/b04/binaries/jdk-7u12-ea-bin-b04-linux-x64-05_dec_2012.tar.gz
 
