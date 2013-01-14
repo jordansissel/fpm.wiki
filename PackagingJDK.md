@@ -9,3 +9,5 @@ The following assumes you have said 'yes' to accepting the license from oracle.
 ```
 
 The above includes the bullshit necessary to manage 'alternatives' for systems like Debian that use it. Feel free to remove the --after-install and --after-remove flags if you don't need it.
+
+If the '=(echo ....)' stuff doesn't work for you, it's probably because you're not using zsh. Substitute any bash features that are equivalent; '<(echo ...)' might work.
