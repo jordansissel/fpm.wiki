@@ -10,7 +10,7 @@ fpm -s dir [other flags] path1 [path2 ...]
 
 The 'dir' source will package up one or more directories for you.
 
-## Mapping
+## Mapping (requires fpm >= 0.4.40)
 
 (This is a preview document about a feature to be released in fpm 0.4.40)
 
