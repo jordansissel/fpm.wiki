@@ -16,7 +16,7 @@ Some times you want to take a path and copy it into a package but under a differ
 
 A simple example of this can be shown with redis. Redis has a config file and an executable. Let's put the executable in /usr/bin and the config file in /etc/redis:
 
-```
+```shell
 % ls src/redis-server redis.conf
 src/redis-server
 redis.conf
