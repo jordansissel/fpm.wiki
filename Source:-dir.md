@@ -12,6 +12,8 @@ The 'dir' source will package up one or more directories for you.
 
 ## Mapping
 
+(This is a preview document about a feature to be released in fpm 0.4.40)
+
 Some times you want to take a path and copy it into a package but under a different location.
 
 A simple example of this can be shown with redis. Redis has a config file and an executable. Let's put the executable in /usr/bin and the config file in /etc/redis:
@@ -21,7 +23,9 @@ A simple example of this can be shown with redis. Redis has a config file and an
 src/redis-server
 redis.conf
 
-% fpm -s dir -t deb -n redis --config-files /etc/redis/redis.conf -v 2.6.10 ./src/redis-server=/usr/bin redis.conf=/etc/redis/
+# install src/redis-server into /usr/bin/
+# install redis.conf into /etc/redis/
+% fpm -s dir -t deb -n redis --config-files /etc/redis/redis.conf -v 2.6.10 ./src/redis-server=/usr/bin redis.conf=/etc/redis
 Created deb package {:path=>"redis_2.6.10_amd64.deb"}
 
 % dpkg -c redis_2.6.10_amd64.deb
