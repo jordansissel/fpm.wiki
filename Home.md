@@ -12,6 +12,7 @@ Package source types:
   * [gem](gem) - make a package from a Rubygem
   * [python](python) - make a package from a python module (via easy_install or local setup.py)
   * [empty](empty) - make a package without any files (useful for meta packages and other things)
+  * [tar](tar) - make a package out of the contents of a tarball
   * [deb] - make a package from an existing deb
   
 Target package types:
