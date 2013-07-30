@@ -60,9 +60,9 @@ How about dependencies?
 
 Some systems package python with packages named 'python24' and 'python26' etc. 
 
-You can build packages like this with fpm using the suffix (-S) flag:
+You can build packages like this with fpm using the `--python-package-name-prefix` flag:
 
-    % ruby bin/fpm -s python -t rpm -S 26 pyramid
+    % ruby bin/fpm -s python -t rpm --python-package-name-prefix python26 pyramid
     ...
     Created /home/jls/projects/fpm/python26-pyramid-1.0.noarch.rpm
 
@@ -76,7 +76,7 @@ You can build packages like this with fpm using the suffix (-S) flag:
 You can ask for a specific version with '-v <VERSION>'. It will also handle
 dependencies. How about an older package like pysqlite 2.5.6?
 
-    % fpm -s python -t rpm -S 26 -v 2.5.6 'pysqlite'
+    % fpm -s python -t rpm --python-package-name-prefix python26 -v 2.5.6 'pysqlite'
     Trying to download pysqlite (using easy_install)
     Searching for pysqlite==2.5.6
     Reading http://pypi.python.org/simple/pysqlite/
