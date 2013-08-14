@@ -1,9 +1,9 @@
 Feature Requests
 ================
 
-### Create a package from Git source ###
-  * Example:
-   * 
+  1. **Create a package from Git source**
+   * Example:
+    * 
 ````
 fpm -s git -t deb -v branch path/to/git/repo
 ````
