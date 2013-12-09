@@ -51,6 +51,7 @@ package something as 'noarch' (or 'all' in debian), you use the '-a' flag:
 * [[Convert gem to native|ConvertingGems]]
 * [[Convert python/pypi to native|ConvertingPython]]
 * [[Moving from debuild/dh_make to fpm|Debuild-to-fpm]]
+* [[Packaging Perl Modules/Perl-Packaging-With-FPM]]
 
 # Usage
 
