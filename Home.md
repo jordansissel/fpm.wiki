@@ -7,13 +7,13 @@
     
 Package source types:
 
-  * [dir](https://github.com/jordansissel/fpm/wiki/Source:-dir) - make a package from directories or files
-  * [rpm](rpm) - make a package from an RPM
-  * [gem](https://github.com/jordansissel/fpm/wiki/ConvertingGems) - make a package from a Rubygem
-  * [python](https://github.com/jordansissel/fpm/wiki/ConvertingPython) - make a package from a python module (via easy_install or local setup.py)
-  * [empty](empty) - make a package without any files (useful for meta packages and other things)
-  * [tar](tar) - make a package out of the contents of a tarball
-  * [deb] - make a package from an existing deb
+  * "[[dir|https://github.com/jordansissel/fpm/wiki/Source:-dir]]" - make a package from directories or files
+  * "rpm" - make a package from an RPM
+  * "[[gem|ConvertingGems]]" - make a package from a Rubygem
+  * "[[python|ConvertingPython]]" - make a package from a python module (via easy_install or local setup.py)
+  * "empty" - make a package without any files (useful for meta packages and other things)
+  * "tar" - make a package out of the contents of a tarball
+  * "deb" - make a package from an existing deb
   
 Target package types:
 
