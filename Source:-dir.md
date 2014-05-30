@@ -14,9 +14,15 @@ The 'dir' source will package up one or more directories for you.
 
 (This is a preview document about a feature to be released in fpm 0.4.40)
 
-Some times you want to take a path and copy it into a package but under a different location.
+Some times you want to take a path and copy it into a package but under a different location.  fpm can use the `=` directive to mark that:
 
-A simple example of this can be shown with redis. Redis has a config file and an executable. Let's put the executable in /usr/bin and the config file in /etc/redis:
+```shell
+fpm [...] -s dir ./example/foo=/usr/bin 
+```
+
+This will put the file `foo` in the /usr/bin directory.
+
+A simple example of this can be shown with redis. Redis has a config file (redis.conf) and an executable (redis-server). Let's put the executable in /usr/bin and the config file in /etc/redis:
 
 ```shell
 % ls src/redis-server redis.conf
