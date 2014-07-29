@@ -29,8 +29,8 @@ Now make the 'nodejs' package
     # based on the other arguments given.
     % fpm -s dir -t deb -n nodejs -v 0.6.0 -C /tmp/installdir \
       -p nodejs-VERSION_ARCH.deb \
-      -d "libssl0.9.8 (> 0)" \
-      -d "libstdc++6 (>= 4.4.3)" \
+      -d "libssl0.9.8 > 0" \
+      -d "libstdc++6 >= 4.4.3" \
       usr/bin usr/lib
 
 Install the package, test it out:
