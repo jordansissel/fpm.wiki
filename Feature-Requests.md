@@ -8,7 +8,7 @@ Feature Requests
 fpm -s git -t deb -v branch path/to/git/repo
 ````
 
-  2. **Create a package from rmp spec file**
+  2. **Create a package from rpm spec file**
     * Example:
 
 ````
