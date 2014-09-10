@@ -35,4 +35,4 @@ Running it:
 
 Delicious.
 
-Note: rsync might need to be installed for this to work.
+Note: wget needs to be installed for this to work.
