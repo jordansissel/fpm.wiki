@@ -68,8 +68,8 @@ You can see exactly this same usage (or a more updated one) by running
 
     You can find support on irc (#fpm on freenode irc) or via email with
     fpm-users@googlegroups.com
-
-`Usage:`
+```
+Usage:
     fpm [OPTIONS] [ARGS] ...
 
 Parameters:
@@ -231,4 +231,5 @@ package but any iteration is permitted
     --[no-]gem-prerelease         (gem only) Allow prerelease versions of a gem (default: false)
     --gem-disable-dependency gem_name (gem only) The gem name to remove from dependency list
     --[no-]gem-version-bins       (gem only) Append the version to the bins (default: false)
-    -h, --help                    print help`
+    -h, --help                    print help
+```
