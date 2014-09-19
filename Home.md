@@ -69,7 +69,7 @@ You can see exactly this same usage (or a more updated one) by running
     You can find support on irc (#fpm on freenode irc) or via email with
     fpm-users@googlegroups.com
 
-`Usage:
+`Usage:`
     fpm [OPTIONS] [ARGS] ...
 
 Parameters:
