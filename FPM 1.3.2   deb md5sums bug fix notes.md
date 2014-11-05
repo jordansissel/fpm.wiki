@@ -2,7 +2,7 @@
 
 Deb packages have an 'md5sums' file in the control section of the package. This file helps dpkg do verifications post-install using `dpkg -V vagrant` or similar.
 
-FPM 1.3.1 is now available with this fix.
+FPM 1.3.2 is now available with this fix.
 
 # Impact
 
@@ -24,7 +24,7 @@ Prior to fpm 0.4.42, no md5sums file was generated, and packages with no `md5sum
 
 ## For packagers
 
-Recommend upgrading to FPM 1.3.1 for any future package builds. This includes the bugfix such that new packages should be generated correctly.
+Recommend upgrading to FPM 1.3.2 for any future package builds. This includes the bugfix such that new packages should be generated correctly.
 
 Existing packages can be fixed by fpm using `-s deb -t deb`:
 
