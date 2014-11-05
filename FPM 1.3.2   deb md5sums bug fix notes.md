@@ -12,7 +12,7 @@ Users wishing to verify file contents using the md5 checksums provided by the de
 dpkg: error: control file 'md5sums' missing value separator
 ```
 
-The author who published the patch for this bug was the first person, in my knowledge, to report the problem. I believe this problem has been present in fpm since fpm 0.4.42 (April 9, 2013).
+The author who published the patch for this bug was the first person, in my knowledge, to report the problem. I believe this problem has been present in fpm since fpm 0.4.42 (April 9, 2013) and resolved in fpm 1.3.1 (November 4, 2014)
 
 ## Versions affected
 
