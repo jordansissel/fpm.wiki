@@ -38,7 +38,6 @@ Existing packages can be fixed by fpm using `-s deb -t deb`:
 Created package {:path=>"fizz_1.0_amd64.deb"}
 % ar p fizz_1.0_amd64.deb control.tar.gz | tar -zxO ./md5sums
 4a571dbf5dfa81e62eccb65c15ce98d1  tmp/.zshrc
-b60a5b745fd62d92e003677caacf1abe  usr/share/doc/fizz/changelog.Debian.gz
 ```
 
 ## For users
