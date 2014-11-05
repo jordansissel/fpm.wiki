@@ -40,6 +40,8 @@ Created package {:path=>"fizz_1.0_amd64.deb"}
 4a571dbf5dfa81e62eccb65c15ce98d1  tmp/.zshrc
 ```
 
+I recommend that, if you do republish packages, you should bump the `--iteration` in the package.
+
 ## For users
 
 Users who have installed packages affected by this bug, you can patch your md5sums files with the script below. This one-liner will make sure two spaces exist between the hash and filename, as required by `dpkg -V`.
