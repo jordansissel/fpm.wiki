@@ -15,7 +15,8 @@ fpm -s git -t deb -v branch path/to/git/repo
 frpm -s spec -t rpm mypackage.spec mypackage.rpm
 ````
   
-  3. **Optionally output spec file or srpm**
+  3. **Output spec file or srpm**
     * Example:
-fpm -s python -t srpm attic
+fpm -s python -t srpm attic  
+
 fpm -s python -t rpm --write-spec attic
