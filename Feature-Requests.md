@@ -23,3 +23,10 @@ fpm -s python -t srpm attic
 
 fpm -s python -t rpm --write-spec attic
 ````
+
+  4. **Create a package file from luarocks**
+    * Example:
+
+````
+fpm -s luarock -t deb rockname
+````
