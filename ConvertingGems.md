@@ -111,7 +111,7 @@ a location like /usr/lib/ruby/gems/1.8/cache, see 'gem env | grep INSTALL')
 
 Let's convert all these gems to debs (output trimmed for sanity):
 
-    % find /tmp/gems/cache -name '*.gem' | xargs -rn1 fpm -d ruby -d rubygems --prefix /var/lib/gems/1.8 -s gem -t deb
+    % find /tmp/gems/cache -name '*.gem' | xargs -rn1 fpm -d ruby -d rubygems --prefix $(gem environment gemdir) -s gem -t deb
     ...
     Created /tmp/gems/rubygem-json-1.4.6-1.amd64.deb
     ...
