@@ -14,6 +14,13 @@ Package source types:
   * "empty" - make a package without any files (useful for meta packages and other things)
   * "tar" - make a package out of the contents of a tarball
   * "deb" - make a package from an existing deb
+  * "cpan"
+  * "npm"
+  * "osxpkg"
+  * "pear"
+  * "pkgin"
+  * "virtualenv"
+  * "zip" - make a package out of the contents of a zip file
   
 Target package types:
 
@@ -21,6 +28,14 @@ Target package types:
   * "deb" - produce a .deb
   * "solaris" - produce a solaris package (for use with pkgadd). NB Solaris is not yet implemented in the new API - creation of SVR4 packages currently requires use of version 0.3.x
   * "puppet" - produce a puppet module
+  * "dir" - place package files in a directory (no metadata)
+  * "osxpkg"
+  * "p5p"
+  * "puppet"
+  * "sh" - create self-extracting installer
+  * "solaris"
+  * "tar" - place package files in a tar file (no metadata)
+  * "zip" - place package files in a zip file (no metadata)
   
 Examples:
 
