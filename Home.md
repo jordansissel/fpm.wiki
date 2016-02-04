@@ -33,7 +33,6 @@ Target package types:
   * "p5p"
   * "puppet"
   * "sh" - create self-extracting installer
-  * "solaris"
   * "tar" - place package files in a tar file (no metadata)
   * "zip" - place package files in a zip file (no metadata)
   
