@@ -134,12 +134,12 @@ Options:
     --before-remove FILE          A script to be run before package removal
     --after-upgrade FILE          A script to be run after package upgrade. If not specified,
                                   --before-install, --after-install, --before-remove, and 
-                                  --after-remove wil behave in a backwards-compatible manner
+                                  --after-remove will behave in a backwards-compatible manner
                                   (they will not be upgrade-case aware).
                                   Currently only supports deb and rpm packages.
     --before-upgrade FILE         A script to be run before package upgrade. If not specified,
                                   --before-install, --after-install, --before-remove, and 
-                                  --after-remove wil behave in a backwards-compatible manner
+                                  --after-remove will behave in a backwards-compatible manner
                                   (they will not be upgrade-case aware).
                                   Currently only supports deb and rpm packages.
     --template-scripts            Allow scripts to be templated. This lets you use ERB to template your packaging scripts (for --after-install, etc). For example, you can do things like <%= name %> to get the package name. For more information, see the fpm wiki: https://github.com/jordansissel/fpm/wiki/Script-Templates
