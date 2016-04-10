@@ -4,6 +4,11 @@
 
     % gem install fpm
     % fpm -s <source type> -t <target type> [options]
+
+### Install development version from GitHub
+
+    % sudo gem install specific_install
+    % sudo gem specific_install https://github.com/jordansissel/fpm.git
     
 Package source types:
 
