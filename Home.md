@@ -21,6 +21,7 @@ Package source types:
   * "deb" - make a package from an existing deb
   * "cpan"
   * "npm"
+  * "apk"
   * "osxpkg"
   * "pear"
   * "pkgin"
