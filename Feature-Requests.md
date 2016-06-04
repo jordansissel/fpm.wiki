@@ -30,3 +30,9 @@ fpm -s python -t rpm --write-spec attic
 ````
 fpm -s luarock -t deb rockname
 ````
+  5. **Create a package file from homebrew**
+    * Example:
+
+````
+fpm -s homebrew -t osxpkg rockname
+````
