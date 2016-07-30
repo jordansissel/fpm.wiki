@@ -1,5 +1,3 @@
-Feature Requests
-================
 
 1. **Create a package from Git source**
    * Example:
