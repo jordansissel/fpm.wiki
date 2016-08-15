@@ -37,7 +37,6 @@ Target package types:
   * "dir" - place package files in a directory (no metadata)
   * "osxpkg"
   * "p5p"
-  * "puppet"
   * "sh" - create self-extracting installer
   * "tar" - place package files in a tar file (no metadata)
   * "zip" - place package files in a zip file (no metadata)
