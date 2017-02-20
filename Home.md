@@ -80,13 +80,37 @@ You can see exactly this same usage (or a more updated one) by running
 ```
 Intro:
 
-  This is fpm version 1.3.3
+  This is fpm version 1.8.1
 
   If you think something is wrong, it's probably a bug! :)
   Please file these here: https://github.com/jordansissel/fpm/issues
 
   You can find support on irc (#fpm on freenode irc) or via email with
   fpm-users@googlegroups.com
+
+Loaded package types:
+  - dir
+  - gem
+  - deb
+  - npm
+  - rpm
+  - tar
+  - cpan
+  - pear
+  - empty
+  - puppet
+  - python
+  - osxpkg
+  - solaris
+  - p5p
+  - pkgin
+  - freebsd
+  - apk
+  - pacman
+  - pleaserun
+  - sh
+  - virtualenv
+  - zip
 
 Usage:
     fpm [OPTIONS] [ARGS] ...
@@ -95,10 +119,10 @@ Parameters:
     [ARGS] ...                    Inputs to the source package type. For the 'dir' type, this is the files and directories you want to include in the package. For others, like 'gem', it specifies the packages to download and use as the gem input
 
 Options:
-    -t OUTPUT_TYPE                the type of package you want to create (deb, rpm, solaris, etc)
-    -s INPUT_TYPE                 the package type to use as input (gem, rpm, python, etc)
-    -C CHDIR                      Change directory to here before searching for files
-    --prefix PREFIX               A path to prefix files with when building the target package. This may be necessary for all input packages. For example, the 'gem' type will prefix with your gem directory automatically.
+    -t, --output-type OUTPUT_TYPE the type of package you want to create (deb, rpm, solaris, etc)
+    -s, --input-type INPUT_TYPE   the package type to use as input (gem, rpm, python, etc)
+    -C, --chdir CHDIR             Change directory to here before searching for files
+    --prefix PREFIX               A path to prefix files with when building the target package. This may not be necessary for all input packages. For example, the 'gem' type will prefix with your gem directory automatically.
     -p, --package OUTPUT          The package file path to output.
     -f, --force                   Force output even if it will overwrite an existing file (default: false)
     -n, --name NAME               The name to give to the package
@@ -116,17 +140,17 @@ Options:
     --no-depends                  Do not list any dependencies in this package (default: false)
     --no-auto-depends             Do not list any dependencies in this package automatically (default: false)
     --provides PROVIDES           What this package provides (usually a name). This flag can be specified multiple times.
-    --conflicts CONFLICTS         Other packages/versions this package conflicts with. This flag can specified multiple times.
-    --replaces REPLACES           Other packages/versions this package replaces. This flag can be specified multiple times.
+    --conflicts CONFLICTS         Other packages/versions this package conflicts with. This flag can be specified multiple times.
+    --replaces REPLACES           Other packages/versions this package replaces. Equivalent of rpm's 'Obsoletes'. This flag can be specified multiple times.
     --config-files CONFIG_FILES   Mark a file in the package as being a config file. This uses 'conffiles' in debs and %config in rpm. If you have multiple files to mark as configuration files, specify this flag multiple times.  If argument is directory all files inside it will be recursively marked as config files.
-    --directories DIRECTORIES     Recursively mark a directory as being owned by the package
+    --directories DIRECTORIES     Recursively mark a directory as being owned by the package. Use this flag multiple times if you have multiple directories and they are not under the same parent directory 
     -a, --architecture ARCHITECTURE The architecture name. Usually matches 'uname -m'. For automatic values, you can use '-a all' or '-a native'. These two strings will be translated into the correct value for your platform and target package type.
-    -m, --maintainer MAINTAINER   The maintainer of this package. (default: "<djhaskin987@djhaskin987-S301LA>")
+    -m, --maintainer MAINTAINER   The maintainer of this package. (default: "<root@buildbox-centos7>")
     -S, --package-name-suffix PACKAGE_NAME_SUFFIX a name suffix to append to package and dependencies.
     -e, --edit                    Edit the package spec before building. (default: false)
     -x, --exclude EXCLUDE_PATTERN Exclude paths matching pattern (shell wildcard globs valid here). If you have multiple file patterns to exclude, specify this flag multiple times.
-    --description DESCRIPTION     Add a description for this package. You can include '
-                                  ' sequences to indicate newline breaks. (default: "no description")
+    --exclude-file EXCLUDE_PATH   The path to a file containing a newline-sparated list of patterns to exclude from input.
+    --description DESCRIPTION     Add a description for this package. You can include '\n' sequences to indicate newline breaks. (default: "no description")
     --url URI                     Add a url for this package. (default: "http://example.com/no-uri-given")
     --inputs INPUTS_PATH          The path to a file containing a newline-separated list of files and dirs to use as input.
     --post-install FILE           (DEPRECATED, use --after-install) A script to be run after package installation
@@ -141,12 +165,12 @@ Options:
                                   --before-install, --after-install, --before-remove, and 
                                   --after-remove will behave in a backwards-compatible manner
                                   (they will not be upgrade-case aware).
-                                  Currently only supports deb and rpm packages.
+                                  Currently only supports deb, rpm and pacman packages.
     --before-upgrade FILE         A script to be run before package upgrade. If not specified,
                                   --before-install, --after-install, --before-remove, and 
                                   --after-remove will behave in a backwards-compatible manner
                                   (they will not be upgrade-case aware).
-                                  Currently only supports deb and rpm packages.
+                                  Currently only supports deb, rpm and pacman packages.
     --template-scripts            Allow scripts to be templated. This lets you use ERB to template your packaging scripts (for --after-install, etc). For example, you can do things like <%= name %> to get the package name. For more information, see the fpm wiki: https://github.com/jordansissel/fpm/wiki/Script-Templates
     --template-value KEY=VALUE    Make 'key' available in script templates, so <%= key %> given will be the provided value. Implies --template-scripts
     --workdir WORKDIR             The directory you want fpm to do its work in, where 'work' is any file copying, downloading, etc. Roughly any scratch space fpm needs to build your package. (default: "/tmp")
@@ -154,6 +178,7 @@ Options:
     --gem-package-prefix NAMEPREFIX (gem only) (DEPRECATED, use --package-name-prefix) Name to prefix the package name with.
     --gem-package-name-prefix PREFIX (gem only) Name to prefix the package name with. (default: "rubygem")
     --gem-gem PATH_TO_GEM         (gem only) The path to the 'gem' tool (defaults to 'gem' and searches your $PATH) (default: "gem")
+    --gem-shebang SHEBANG         (gem only) Replace the shebang in the executables in the bin path with a custom string (default: nil)
     --[no-]gem-fix-name           (gem only) Should the target package name be prefixed? (default: true)
     --[no-]gem-fix-dependencies   (gem only) Should the package dependencies be prefixed? (default: true)
     --[no-]gem-env-shebang        (gem only) Should the target package have the shebang rewritten to use env? (default: true)
@@ -173,16 +198,21 @@ Options:
     --deb-user USER               (deb only) The owner of files in this package (default: "root")
     --deb-group GROUP             (deb only) The group owner of files in this package (default: "root")
     --deb-changelog FILEPATH      (deb only) Add FILEPATH as debian changelog
+    --deb-upstream-changelog FILEPATH (deb only) Add FILEPATH as upstream changelog
     --deb-recommends PACKAGE      (deb only) Add PACKAGE to Recommends
     --deb-suggests PACKAGE        (deb only) Add PACKAGE to Suggests
     --deb-meta-file FILEPATH      (deb only) Add FILEPATH to DEBIAN directory
     --deb-interest EVENT          (deb only) Package is interested in EVENT trigger
     --deb-activate EVENT          (deb only) Package activates EVENT trigger
     --deb-field 'FIELD: VALUE'    (deb only) Add custom field to the control file
+    --[no-]deb-no-default-config-files (deb only) Do not add all files in /etc as configuration files by default for Debian packages. (default: false)
+    --[no-]deb-auto-config-files  (deb only) Init script and default configuration files will be labeled as configuration files for Debian packages. (default: true)
     --deb-shlibs SHLIBS           (deb only) Include control/shlibs content. This flag expects a string that is used as the contents of the shlibs file. See the following url for a description of this file and its format: http://www.debian.org/doc/debian-policy/ch-sharedlibs.html#s-shlibs
     --deb-init FILEPATH           (deb only) Add FILEPATH as an init script
     --deb-default FILEPATH        (deb only) Add FILEPATH as /etc/default configuration
     --deb-upstart FILEPATH        (deb only) Add FILEPATH as an upstart script
+    --deb-systemd FILEPATH        (deb only) Add FILEPATH as a systemd script
+    --[no-]deb-systemd-restart-after-upgrade (deb only) Restart service after upgrade (default: true)
     --npm-bin NPM_EXECUTABLE      (npm only) The path to the npm executable you wish to run. (default: "npm")
     --npm-package-name-prefix PREFIX (npm only) Name to prefix the package name with. (default: "node")
     --npm-registry NPM_REGISTRY   (npm only) The npm registry to use instead of the default.
@@ -192,20 +222,23 @@ Options:
     --rpm-defattrfile ATTR        (rpm only) Set the default file mode (%defattr). (default: "-")
     --rpm-defattrdir ATTR         (rpm only) Set the default dir mode (%defattr). (default: "-")
     --rpm-rpmbuild-define DEFINITION (rpm only) Pass a --define argument to rpmbuild.
+    --rpm-dist DIST-TAG           (rpm only) Set the rpm distribution.
     --rpm-digest md5|sha1|sha256|sha384|sha512 (rpm only) Select a digest algorithm. md5 works on the most platforms. (default: "md5")
     --rpm-compression none|xz|gzip|bzip2 (rpm only) Select a compression method. gzip works on the most platforms. (default: "gzip")
     --rpm-os OS                   (rpm only) The operating system to target this rpm for. You want to set this to 'linux' if you are using fpm on OS X, for example
     --rpm-changelog FILEPATH      (rpm only) Add changelog from FILEPATH contents
+    --rpm-summary SUMMARY         (rpm only) Set the RPM summary. Overrides the first line on the description if set
     --[no-]rpm-sign               (rpm only) Pass --sign to rpmbuild
     --[no-]rpm-auto-add-directories (rpm only) Auto add directories not part of filesystem
     --rpm-auto-add-exclude-directories DIRECTORIES (rpm only) Additional directories ignored by '--rpm-auto-add-directories' flag
     --[no-]rpm-autoreqprov        (rpm only) Enable RPM's AutoReqProv option
     --[no-]rpm-autoreq            (rpm only) Enable RPM's AutoReq option
     --[no-]rpm-autoprov           (rpm only) Enable RPM's AutoProv option
-    --rpm-attr ATTRFILE           (rpm only) Set the attribute for a file (%attr).
+    --rpm-attr ATTRFILE           (rpm only) Set the attribute for a file (%attr), e.g. --rpm-attr 750,user1,group1:/some/file
     --rpm-init FILEPATH           (rpm only) Add FILEPATH as an init script
     --rpm-filter-from-provides REGEX (rpm only) Set %filter_from_provides to the supplied REGEX.
     --rpm-filter-from-requires REGEX (rpm only) Set %filter_from_requires to the supplied REGEX.
+    --rpm-tag TAG                 (rpm only) Adds a custom tag in the spec file as is. Example: --rpm-tag 'Requires(post): /usr/sbin/alternatives'
     --[no-]rpm-ignore-iteration-in-dependencies (rpm only) For '=' (equal) dependencies, allow iterations on the specified version. Default is to be specific. This option allows the same version of a package but any iteration is permitted
     --[no-]rpm-verbatim-gem-dependencies (rpm only) When converting from a gem, leave the old (fpm 0.4.x) style dependency names. This flag will use the old 'rubygem-foo' names in rpm requires instead of the redhat style rubygem(foo). (default: false)
     --rpm-verifyscript FILE       (rpm only) a script to be run on verification
@@ -222,6 +255,8 @@ Options:
     --cpan-package-name-prefix NAME_PREFIX (cpan only) Name to prefix the package name with. (default: "perl")
     --[no-]cpan-test              (cpan only) Run the tests before packaging? (default: true)
     --cpan-perl-lib-path PERL_LIB_PATH (cpan only) Path of target Perl Libraries
+    --[no-]cpan-sandbox-non-core  (cpan only) Sandbox all non-core modules, even if they're already installed (default: true)
+    --[no-]cpan-cpanm-force       (cpan only) Pass the --force parameter to cpanm (default: false)
     --pear-package-name-prefix PREFIX (pear only) Name prefix for pear package (default: "php-pear")
     --pear-channel CHANNEL_URL    (pear only) The pear channel url to use instead of the default.
     --[no-]pear-channel-update    (pear only) call 'pear channel-update' prior to installation
@@ -232,7 +267,7 @@ Options:
     --python-bin PYTHON_EXECUTABLE (python only) The path to the python executable you wish to run. (default: "python")
     --python-easyinstall EASYINSTALL_EXECUTABLE (python only) The path to the easy_install executable tool (default: "easy_install")
     --python-pip PIP_EXECUTABLE   (python only) The path to the pip executable tool. If not specified, easy_install is used instead (default: nil)
-    --python-pypi PYPI_URL        (python only) PyPi Server uri for retrieving packages. (default: "http://pypi.python.org/simple")
+    --python-pypi PYPI_URL        (python only) PyPi Server uri for retrieving packages. (default: "https://pypi.python.org/simple")
     --python-package-prefix NAMEPREFIX (python only) (DEPRECATED, use --package-name-prefix) Name to prefix the package name with.
     --python-package-name-prefix PREFIX (python only) Name to prefix the package name with. (default: "python")
     --[no-]python-fix-name        (python only) Should the target package name be prefixed? (default: true)
@@ -245,6 +280,7 @@ Options:
     --[no-]python-dependencies    (python only) Include requirements defined in setup.py as dependencies. (default: true)
     --[no-]python-obey-requirements-txt (python only) Use a requirements.txt file in the top-level directory of the python package for dependency detection. (default: false)
     --python-scripts-executable PYTHON_EXECUTABLE (python only) Set custom python interpreter in installing scripts. By default distutils will replace python interpreter in installing scripts (specified by shebang) with current python interpreter (sys.executable). This option is equivalent to appending 'build_scripts --executable PYTHON_EXECUTABLE' arguments to 'setup.py install' command.
+    --python-disable-dependency python_package_name (python only) The python package name to remove from dependency list (default: [])
     --osxpkg-identifier-prefix IDENTIFIER_PREFIX (osxpkg only) Reverse domain prefix prepended to package identifier, ie. 'org.great.my'. If this is omitted, the identifer will be the package name.
     --[no-]osxpkg-payload-free    (osxpkg only) Define no payload, assumes use of script options. (default: false)
     --osxpkg-ownership OWNERSHIP  (osxpkg only) --ownership option passed to pkgbuild. Defaults to 'recommended'. See pkgbuild(1). (default: "recommended")
@@ -252,5 +288,27 @@ Options:
     --osxpkg-dont-obsolete DONT_OBSOLETE_PATH (osxpkg only) A file path for which to 'dont-obsolete' in the built PackageInfo. Can be specified multiple times.
     --solaris-user USER           (solaris only) Set the user to USER in the prototype files. (default: "root")
     --solaris-group GROUP         (solaris only) Set the group to GROUP in the prototype file. (default: "root")
+    --p5p-user USER               (p5p only) Set the user to USER in the prototype files. (default: "root")
+    --p5p-group GROUP             (p5p only) Set the group to GROUP in the prototype file. (default: "root")
+    --p5p-zonetype ZONETYPE       (p5p only) Set the allowed zone types (global, nonglobal, both) (default: "value=global value=nonglobal")
+    --p5p-publisher PUBLISHER     (p5p only) Set the publisher name for the repository (default: "FPM")
+    --[no-]p5p-lint               (p5p only) Check manifest with pkglint (default: true)
+    --[no-]p5p-validate           (p5p only) Validate with pkg install (default: true)
+    --freebsd-origin ABI          (freebsd only) Sets the FreeBSD 'origin' pkg field (default: "fpm/<name>")
+    --pacman-optional-depends PACKAGE (pacman only) Add an optional dependency to the pacman package.
+    --[no-]pacman-use-file-permissions (pacman only) Use existing file permissions when defining ownership and modes
+    --pacman-user USER            (pacman only) The owner of files in this package (default: "root")
+    --pacman-group GROUP          (pacman only) The group owner of files in this package (default: "root")
+    --pacman-compression COMPRESSION (pacman only) The compression type to use, must be one of gz, bzip2, xz, none. (default: "xz")
+    --pleaserun-name SERVICE_NAME (pleaserun only) The name of the service you are creating
+    --pleaserun-chdir CHDIR       (pleaserun only) The working directory used by the service
+    --virtualenv-pypi PYPI_URL    (virtualenv only) PyPi Server uri for retrieving packages. (default: "https://pypi.python.org/simple")
+    --virtualenv-package-name-prefix PREFIX (virtualenv only) Name to prefix the package name with. (default: "virtualenv")
+    --virtualenv-install-location DIRECTORY (virtualenv only) Location to which to install the virtualenv by default. (default: "/usr/share/python")
+    --[no-]virtualenv-fix-name    (virtualenv only) Should the target package name be prefixed? (default: true)
+    --virtualenv-other-files-dir DIRECTORY (virtualenv only) Optionally, the contents of the specified directory may be added to the package. This is useful if the virtualenv needs configuration files, etc. (default: nil)
+    --virtualenv-pypi-extra-url PYPI_EXTRA_URL (virtualenv only) PyPi extra-index-url for pointing to your priviate PyPi (default: nil)
+    --[no-]virtualenv-setup-install (virtualenv only) After building virtualenv run setup.py install useful when building a virtualenv for packages and including their requirements from 
+    --[no-]virtualenv-system-site-packages (virtualenv only) Give the virtual environment access to the global site-packages
     -h, --help                    print help
 ```
