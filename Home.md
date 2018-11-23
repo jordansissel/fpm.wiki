@@ -32,6 +32,7 @@ Target package types:
 
   * "rpm" - produce an RPM
   * "deb" - produce a .deb
+  * "pacman" - produce a .pkg.tar.xz
   * "solaris" - produce a solaris package (for use with pkgadd). NB Solaris is not yet implemented in the new API - creation of SVR4 packages currently requires use of version 0.3.x
   * "puppet" - produce a puppet module
   * "dir" - place package files in a directory (no metadata)
