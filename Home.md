@@ -1,7 +1,12 @@
 # Effing Package Management
 
-The fpm documentation is available here: https://fpm.readthedocs.io/
+The fpm documentation site is available here: https://fpm.readthedocs.io/
+
 ------
+
+# This wiki is deprecated.
+
+Please see the fpm documentation instead, linked above :)
 
 ## Overview
 
