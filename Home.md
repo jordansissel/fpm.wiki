@@ -1,5 +1,8 @@
 # Effing Package Management
 
+The fpm documentation is available here: https://fpm.readthedocs.io/
+------
+
 ## Overview
 
     % gem install fpm
